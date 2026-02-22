@@ -1,0 +1,264 @@
+/* 💎 App.css - Premium Glassmorphism Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --primary: #6366f1; /* สีม่วงคราม */
+  --primary-hover: #4f46e5;
+  --secondary: #ec4899; /* สีชมพู */
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  
+  /* พื้นหลังไล่สีแบบพรีเมียม */
+  --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+  
+  /* สไตล์กล่องกระจก (Glassmorphism) */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.4);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+}
+
+body {
+  font-family: 'Prompt', sans-serif; /* เปลี่ยนมาใช้ฟอนต์ Prompt ที่ดูเป็นทางการและสวยงามสำหรับภาษาไทย */
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-main);
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- แอนิเมชันเปิดตัว --- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Navbar (เมนูด้านบน) --- */
+.navbar {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1rem 3rem;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+  border-bottom: var(--glass-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.navbar-brand {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.8rem;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-right: 3rem;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--primary);
+  background: rgba(99, 102, 241, 0.1);
+  transform: translateY(-2px);
+}
+
+.nav-links { display: flex; gap: 1rem; }
+
+/* --- Container & Layout --- */
+.main-container {
+  max-width: 1250px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.shop-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* --- สินค้า & กล่องกระจก (Cards) --- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card, .cart-sidebar, .card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 20px;
+}
+
+.product-card {
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.product-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.product-card.out-of-stock {
+  opacity: 0.5;
+  filter: grayscale(80%);
+  cursor: not-allowed;
+}
+
+.product-title { margin: 0.5rem 0; font-weight: 700; font-size: 1.2rem; }
+.product-price { color: var(--primary); font-weight: 800; font-size: 1.5rem; margin: 0.5rem 0; }
+
+/* --- ป้ายสถานะ (Badges) --- */
+.stock-badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+.stock-badge.in-stock { background: #d1fae5; color: #065f46; }
+.stock-badge.out-of-stock { background: #fee2e2; color: #991b1b; }
+
+/* --- ตะกร้าสินค้า --- */
+.cart-sidebar {
+  padding: 2rem;
+  position: sticky;
+  top: 6rem;
+}
+
+.cart-title { margin-top: 0; padding-bottom: 1rem; border-bottom: 1px dashed rgba(0,0,0,0.1); font-weight: 700; }
+.cart-items { min-height: 200px; max-height: 350px; overflow-y: auto; margin-bottom: 1.5rem; padding-right: 10px; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+
+.cart-summary { background: rgba(255,255,255,0.5); padding: 1.5rem; border-radius: 15px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.6); }
+.total-price { font-size: 1.8rem; font-weight: 800; color: var(--danger); text-shadow: 1px 1px 2px rgba(0,0,0,0.05); }
+
+/* --- Inputs & Buttons --- */
+.money-input, .form-input { 
+  width: 100%; 
+  padding: 1rem; 
+  border: 2px solid rgba(255,255,255,0.8); 
+  border-radius: 12px; 
+  font-size: 1.1rem; 
+  background: rgba(255,255,255,0.7);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+  transition: all 0.3s; 
+  font-family: 'Prompt', sans-serif;
+}
+.money-input:focus, .form-input:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2); }
+
+.btn {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-family: 'Prompt', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary { 
+  background: linear-gradient(45deg, var(--primary), #818cf8); 
+  color: white; 
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4); 
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5); }
+.btn-success { background: linear-gradient(45deg, var(--success), #34d399); color: white; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+.btn-success:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5); }
+.btn-danger { background: var(--danger); color: white; }
+.btn-warning { background: var(--warning); color: white; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; background: #cbd5e1; box-shadow: none; transform: none; }
+
+.btn-icon { padding: 0.5rem; border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; }
+
+/* --- หมวดหมู่สินค้า --- */
+.category-filter { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.category-btn { 
+  padding: 0.7rem 1.5rem; 
+  border-radius: 30px; 
+  border: 1px solid rgba(255,255,255,0.6); 
+  font-weight: 600; 
+  cursor: pointer; 
+  transition: all 0.3s; 
+  background: var(--glass-bg); 
+  color: var(--text-main);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  font-family: 'Prompt', sans-serif;
+}
+.category-btn:hover { background: rgba(255,255,255,0.9); transform: translateY(-2px); }
+.category-btn.active { background: linear-gradient(45deg, var(--primary), #818cf8); color: white; border-color: transparent; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4); }
+
+/* --- Dashboard & Tables --- */
+.card { padding: 2.5rem; margin-bottom: 2rem; }
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 2.5rem; }
+.dashboard-card { 
+  padding: 2.5rem; 
+  border-radius: 20px; 
+  color: white; 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+.dashboard-card::after {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: linear-gradient(to bottom right, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 100%);
+  transform: rotate(30deg); pointer-events: none;
+}
+.dashboard-card h3 { margin: 0 0 1rem 0; font-weight: 500; font-size: 1.2rem; opacity: 0.9; }
+.dashboard-card h1 { margin: 0; font-size: 3rem; font-weight: 800; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+
+.styled-table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+.styled-table th { background: transparent; padding: 1rem 1.5rem; text-align: left; font-weight: 600; color: var(--text-muted); border-bottom: 2px solid rgba(0,0,0,0.05); }
+.styled-table tbody tr { background: rgba(255,255,255,0.6); box-shadow: 0 2px 8px rgba(0,0,0,0.02); transition: transform 0.2s; }
+.styled-table tbody tr:hover { transform: scale(1.01); background: rgba(255,255,255,0.9); }
+.styled-table td { padding: 1.5rem; vertical-align: middle; }
+.styled-table td:first-child { border-radius: 15px 0 0 15px; }
+.styled-table td:last-child { border-radius: 0 15px 15px 0; }
+
+/* Custom Scrollbar ให้ดูหรูหรา */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.3); }
+
+@media (max-width: 900px) {
+  .shop-layout { grid-template-columns: 1fr; }
+  .cart-sidebar { position: static; margin-top: 2rem; }
+}
